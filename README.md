@@ -226,6 +226,14 @@ Optional environment variables for troubleshooting are listed below. Restart the
 | `LARP_DLSS_KEEP_SR=0` | Release Super Resolution while Ray Reconstruction is active to conserve VRAM. A transition can take longer. |
 | `LARP_TITLE_PRIORITY_MIN=off` | Keep the game's idle-priority threads, including its streaming loader, at idle. By default they run at lowest, still under every other thread of the game and of VODKA. |
 
+### Reusing uploaded buffers
+
+`LARP_UPLOADED_SLAB_REUSE=1`
+
+Experimental, off by default. Reuse 64 KiB ranges in a separate 16 MiB pool for uploaded objects up to 1 MiB. Requires shadow slabs (default). The first upload also clears up to 65,535 bytes of padding per object. Compare the same streaming route with and without the switch, comparing frame times, memory use, `reused_object_kept_mb` and `reused_object_live_mb` in the card memory summary. Remove the switch to revert.
+
+### Attribution
+
 Scheduling, pipeline retention and long-frame diagnostics incorporate work from [recompdev/Tequila v0.1.0](https://github.com/recompdev/tequila/tree/b1bafc74a939a183e36f98b175cb277c15a50b1f) under the GNU GPL.
 
 ## Build from source
