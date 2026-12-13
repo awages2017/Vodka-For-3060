@@ -81,3 +81,9 @@ Output: `target/x86_64-pc-windows-msvc/release/vodka.exe` and `target/shader-rep
 - #1659 Use the real D3D12 layout numbers for barriers on compute list
 - #1666 Release idle DLSS features before allocating replacements on mode changes
 - #1675 Fix texture compaction thrashing, 16 GB RAM pressure, and hybrid-CPU translator oversubscription
+
+## Stability and streaming additions (2026-12-13)
+
+- **Upstream PR #1163** merged: freed descriptor slots are held until in-flight GPU work finishes, and ResourceHeap t255 loads are guarded. A Linux/Proton NVIDIA user in upstream #1050 cleared early `0x887A0005` hangs with this plus `LARP_ASYNC_COMPUTE=0`.
+- **`LARP_IO_DEPTH`** (off unless set; the local launcher uses 16): the number of DirectStorage file reads kept in flight ahead of decoding. Ported from [sliver-exes/vodka-6gb](https://github.com/sliver-exes/vodka-6gb) (GPL-3.0-or-later), where it was `LARP_LAPTOP_IO_DEPTH`. It is runtime-only, so it does not invalidate the pipeline cache.
+- Local launcher also sets `LARP_SUBMIT_AHEAD=1` and `LARP_ASYNC_COMPUTE=0`.
