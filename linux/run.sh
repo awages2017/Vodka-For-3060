@@ -78,7 +78,10 @@ fi
 export WINEDLLOVERRIDES="${WINEDLLOVERRIDES:+$WINEDLLOVERRIDES;}d3dcompiler_47=n"
 # Pass a Windows path to avoid GE-Proton routing the CLI via a GUI shim
 # which loses stdout and the process exit status.
-cmd=("$command_path" "$(wine_path "$bin/vodka.exe")" "${args[@]}")
+# Proton Experimental's launcher looks the executable up on the Linux side
+# and rejects a Z: path; plain Wine needs the Windows form.
+if [[ $runner == proton ]]; then exe=$bin/vodka.exe; else exe=$(wine_path "$bin/vodka.exe"); fi
+cmd=("$command_path" "$exe" "${args[@]}")
 if ((print_env)); then
     printf 'Runner=%s\nWINEPREFIX=%s\nLARP_DATA_DIR=%s\nLARP_CACHE_DIR=%s\nLARP_SHADER_REPLACE=%s\n' \
         "$runner" "$WINEPREFIX" "$LARP_DATA_DIR" "$LARP_CACHE_DIR" "$LARP_SHADER_REPLACE"

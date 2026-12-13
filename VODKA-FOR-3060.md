@@ -12,6 +12,15 @@ RTX 3060 12 GB, Intel Core i5-11400F (6 cores / 12 threads), 24 GB RAM, CachyOS 
 - Built with `-C target-cpu=rocketlake` (the i5-11400F) instead of the generic `x86-64-v3`.
   This binary needs a Rocket Lake or newer Intel CPU with AVX-512; it will not start on other CPUs.
 
+## Linux / Proton Experimental
+
+- `linux/run.sh` passes the Linux path of `vodka.exe` to Proton. Proton Experimental's launcher
+  rejects the `Z:` form and silently runs nothing. Plain Wine still gets the `Z:` path.
+- Proton Experimental does not forward the console to the terminal, so VODKA's log lines only show
+  under GE-Proton. Crashes are still written to `crashes.log` in the data folder.
+- Local launcher settings used with this build: NTSYNC on, `--card-budget 9000 --stream-budget 3500`,
+  `LARP_STREAM_PRESSURE_MARGIN_PCT=5` (upstream #1236), a separate Proton Experimental prefix.
+
 ## Driver note
 
 Stay on the NVIDIA **580** driver branch. Upstream issue #1050 shows the 620.85.02 driver removing
