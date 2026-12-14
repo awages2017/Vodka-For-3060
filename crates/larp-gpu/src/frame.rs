@@ -198,7 +198,7 @@ pub(crate) extern "system" fn schedule(
 
 /// The interval the title runs at, in microseconds (0 before it set one).
 pub(crate) fn interval_us() -> u64 {
-    clock().as_ref().map_or(0, |c| c.interval.as_micros() as u64)
+    clock().timer.as_ref().map_or(0, |c| c.interval.as_micros() as u64)
 }
 
 /// Frames begun so far (frame waits that ended).
